@@ -2,7 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { check } from "../site/js/check.js";
 import { examples } from "../site/js/examples.js";
+import { copyFrom, splitLines } from "../site/js/receipt.js";
+import { pointWithRules } from "../site/js/rules.js";
 
 const html = readFileSync("site/index.html", "utf8");
 
@@ -15,6 +18,15 @@ test("files: everything the page asks for exists", () => {
 test("files: each button of the examples has its receipt", () => {
   const buttons = [.../id="examples">([^]+?)<\/p>/.exec(html)[1].matchAll(/<button type="button">(.+?)</g)].map(found => found[1]);
   assert.deepEqual(buttons, Object.keys(examples()));
+});
+
+test("files: each example shows what it is there for", () => {
+  const today = new Date(2027, 0, 1), read = name => { const lines = splitLines(examples(today)[name]); return copyFrom(lines, pointWithRules(lines), today); };
+  const values = copied => ["supplier", "taxId", "number", "date", "total"].map(id => copied[id].value);
+  assert.deepEqual(values(read("An invoice")), ["CAPYBARA CLEANING SUPPLIES", "30-12345678-1", "0003-00001234", "2026-12-29", 54450]);
+  // Two prices: this is the one that needs the AI
+  assert.deepEqual(values(read("A message")), ["Motors and Belts", "", "", "2026-12-30", ""]);
+  assert.deepEqual(check(read("One with problems"), { today }).map(reason => reason.field), ["taxId", "date", "total"]);
 });
 
 test("files: the page is not allowed to send anything out", () => {

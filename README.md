@@ -72,11 +72,11 @@ I use the model that comes with Chrome, Gemini Nano, through the [Prompt API](ht
 The receipt goes in with its lines numbered:
 
 ```
-1: Hola! El arreglo de la cinta salía 180 mil
-2: pero te lo dejo en 150 mil si es en efectivo
-3: Pasé el 29 de diciembre a la mañana
-4: Cambié la correa y el rodillo de atrás
-5: Saludos, Nico Cintas y Motores
+1: Hi! The treadmill repair was 180 thousand
+2: but I can do 150 thousand if you pay in cash
+3: I came by on December 30, in the morning
+4: I changed the belt and the back roller
+5: Thanks, Nick from Motors and Belts
 ```
 
 And the answer has this shape, which the browser enforces with a JSON schema:
@@ -135,7 +135,7 @@ I also broke the code on purpose in 19 ways, one at a time. One of them went unn
 
 ```
 $ npm test
-59 pass, 0 fail
+60 pass, 0 fail
 
 file           lines  branches  functions
 ai.js         100.00    100.00     100.00
@@ -147,7 +147,7 @@ format.js     100.00    100.00      50.00
 read.js       100.00    100.00     100.00
 receipt.js    100.00    100.00     100.00
 rules.js      100.00     97.83     100.00
-all files     100.00     99.25      97.94
+all files     100.00     99.25      97.92
 
 $ npm run test:browser
 ✔ with the keyboard alone: paste, read, save, and it is still there tomorrow
@@ -176,7 +176,7 @@ app.js                 96.4
 book.js                95.6
 check.js               82.2
 examples.js             100
-find.js                86.8
+find.js                88.4
 format.js               100
 read.js                92.3
 receipt.js             93.7

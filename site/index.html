@@ -46,7 +46,8 @@
     <h2 id="original-title">The receipt</h2>
     <form id="paste" novalidate>
       <label for="text">Paste it as you got it: an invoice, a ticket, a bill or a message.</label>
-      <textarea id="text" rows="12" spellcheck="false" autocomplete="off" lang="es" aria-describedby="paste-help"></textarea>
+      <!-- lang="" means that nobody knows: a receipt can be in Spanish or in English, so a screen reader uses the voice of its owner -->
+      <textarea id="text" rows="12" spellcheck="false" autocomplete="off" lang="" aria-describedby="paste-help"></textarea>
       <p class="help" id="paste-help">It reads Spanish and English. From a PDF, select everything and copy. From a photo, most phones can copy the text.</p>
       <div class="actions">
         <button class="main">Read it</button>
@@ -59,7 +60,7 @@
     </form>
     <div id="paper" hidden>
       <div class="listing">
-        <ol id="lines" lang="es"></ol>
+        <ol id="lines" lang=""></ol>
         <div class="finger" aria-hidden="true"><svg class="hand"><use href="#hand"/></svg></div>
       </div>
       <div class="actions">

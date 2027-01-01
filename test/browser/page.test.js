@@ -229,7 +229,7 @@ test("what is wrong stops the save and takes the person to the place", { skip },
   await page.run(fill, "total", "150000");
   await page.run(click, "Save expense");
   now = await page.run(look);
-  assert.deepEqual(now.saved, ["FUMIGACIONES LA VIZCACHA"]);
+  assert.deepEqual(now.saved, ["VIZCACHA PEST CONTROL"]);
 });
 
 test("without a paper, everything can be written by hand", { skip }, async () => {
