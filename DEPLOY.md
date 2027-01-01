@@ -27,10 +27,10 @@ After publishing:
 
 - [x] The browser tests pass on the published page.
 - [x] Lighthouse and WAVE on the published page, with the results in [AUDIT.md](AUDIT.md).
-- [ ] I did the whole trip myself, with the keyboard and on my phone.
+- [x] I did the whole trip myself, with the keyboard and on my phone.
 - [x] The page went back to an older version and forward again, to know that it works before it is needed.
 
-Signed off by:
+Signed off by: Gustavo Fernández Calvi, January 1, 2027
 
 ## How it fails
 
