@@ -1,0 +1,24 @@
+# Once a day, a robot uses the published page from beginning to end. If something does not work, GitHub sends me an email.
+# GitHub turns this off after 60 days without changes in the repository, and also sends an email about that.
+name: Is it up?
+
+on:
+  schedule:
+    - cron: "17 11 * * *"  # 8:17 in Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run test:browser
+        env:
+          PAGE: https://gustavoffc.github.io/papelito-canta/
