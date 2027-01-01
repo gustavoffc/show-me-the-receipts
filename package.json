@@ -1,5 +1,5 @@
 {
-  "name": "papelito-canta",
+  "name": "show-me-the-receipts",
   "version": "1.0.0",
   "description": "Reads receipts with the AI of your browser, and only believes what is on the paper.",
   "private": true,

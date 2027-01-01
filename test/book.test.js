@@ -30,8 +30,8 @@ test("book: remove takes one out and gives it back, so it can be undone", () => 
 });
 
 test("book: broken data opens as an empty book", () => {
-  assert.deepEqual(openBook(fakeStorage({ "papelito-canta": "{not json" })).all(), []);
-  assert.deepEqual(openBook(fakeStorage({ "papelito-canta": "{\"a\":1}" })).all(), []);
+  assert.deepEqual(openBook(fakeStorage({ "show-me-the-receipts": "{not json" })).all(), []);
+  assert.deepEqual(openBook(fakeStorage({ "show-me-the-receipts": "{\"a\":1}" })).all(), []);
 });
 
 test("book: a browser that does not save throws, so the page can say it", () => {

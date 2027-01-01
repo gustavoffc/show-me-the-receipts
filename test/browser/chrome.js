@@ -15,7 +15,7 @@ export const chromePath = PLACES.find(path => path && existsSync(path));
 const KEYS = { Tab: 9, Enter: 13, Escape: 27, Space: 32, ArrowDown: 40, ArrowUp: 38 };
 
 export async function openChrome({ profile, flags = ["--headless=new"] } = {}) {
-  const folder = profile ?? mkdtempSync(join(tmpdir(), "papelito-"));  // a new profile, so the Chrome of the person is never touched
+  const folder = profile ?? mkdtempSync(join(tmpdir(), "receipts-"));  // a new profile, so the Chrome of the person is never touched
   const chrome = spawn(chromePath, [...flags, "--remote-debugging-port=0", `--user-data-dir=${folder}`, "--no-first-run", "--no-default-browser-check", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const closed = new Promise(done => chrome.once("exit", done));
   const address = await new Promise((found, fail) => {

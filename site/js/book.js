@@ -2,7 +2,7 @@
 
 import { CATEGORIES } from "./receipt.js";
 
-const KEY = "papelito-canta";
+const KEY = "show-me-the-receipts";
 
 /** The storage comes from outside: the page gives the one of the browser, and the tests give one that fails. */
 export function openBook(storage) {

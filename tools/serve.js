@@ -25,7 +25,7 @@ export function serve(port) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.argv[2] ?? 8080);
   serve(port).then(
-    () => console.log(`Papelito canta is at http://localhost:${port}  (Ctrl+C to stop)`),
+    () => console.log(`Show Me the Receipts is at http://localhost:${port}  (Ctrl+C to stop)`),
     error => { console.error(error.code === "EADDRINUSE" ? `Port ${port} is taken. Try another one: npm start 8090` : error); process.exit(1); },
   );
 }

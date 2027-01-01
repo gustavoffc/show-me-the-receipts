@@ -1,24 +1,24 @@
-# Papelito canta
+# Show Me the Receipts
 
-[![Test and publish](https://github.com/gustavoffc/papelito-canta/actions/workflows/publish.yml/badge.svg)](https://github.com/gustavoffc/papelito-canta/actions/workflows/publish.yml)
+[![Test and publish](https://github.com/gustavoffc/show-me-the-receipts/actions/workflows/publish.yml/badge.svg)](https://github.com/gustavoffc/show-me-the-receipts/actions/workflows/publish.yml)
 
 Paste a receipt and get an expense ready to save. The AI can only point at the lines of the receipt, and the code copies what those lines say, so **it cannot make up a number**.
 
-**Live page:** https://gustavoffc.github.io/papelito-canta/
+**Live page:** https://gustavoffc.github.io/show-me-the-receipts/
 
 ![The receipt on the left, with a hand pointing at each line that was used. On the right, the copy with the value and the line it came from](docs/img/page.png)
 
 ## Project brief
 
-This is for whoever types receipts into a spreadsheet in a small business. The receipts arrive as PDFs, tickets and WhatsApp messages. An AI can read them, but when something is missing it can write a number that looks right, and in a list of expenses nobody notices. I had that problem without any AI: the expenses API that I made for a gym, in a university project, fills in a fixed amount and a fixed tax ID when the receipt has none, and that tax ID cannot even exist. In Argentina we say "papelito canta", the paper sings: what counts is what is written. So here the AI never writes a value. It says "the total is on line 2", and the page shows you line 2.
+This is for whoever types receipts into a spreadsheet in a small business. The receipts arrive as PDFs, tickets and WhatsApp messages. An AI can read them, but when something is missing it can write a number that looks right, and in a list of expenses nobody notices. I had that problem without any AI: the expenses API that I made for a gym, in a university project, fills in a fixed amount and a fixed tax ID when the receipt has none, and that tax ID cannot even exist. When you want proof you say "show me the receipts", and in Argentina we say "papelito canta", the paper sings: what counts is what is written. So here the AI never writes a value. It says "the total is on line 2", and the page shows you line 2.
 
 ## Run it
 
 You need [Node](https://nodejs.org) 24 or newer.
 
 ```
-git clone https://github.com/gustavoffc/papelito-canta
-cd papelito-canta
+git clone https://github.com/gustavoffc/show-me-the-receipts
+cd show-me-the-receipts
 npm install && npm run dev
 ```
 

@@ -2,7 +2,7 @@
 
 ## What this is
 
-Papelito canta turns a pasted receipt into an expense. It is my final project for the Front-end AI Engineering track of FlyRank.
+Show Me the Receipts turns a pasted receipt into an expense. It is my final project for the Front-end AI Engineering track of FlyRank.
 
 ## The two rules that do not change
 
@@ -13,7 +13,7 @@ Papelito canta turns a pasted receipt into an expense. It is my final project fo
 
 - HTML, CSS and JavaScript modules, served as they are from `site/`. No framework, no build step, no dependencies.
 - Node only for the local server and the tests, with its own test runner.
-- Every path is relative, because the site lives under `/papelito-canta/`.
+- Every path is relative, because the site lives under `/show-me-the-receipts/`.
 
 ## Conventions
 

@@ -17,7 +17,7 @@ Before publishing:
 - [x] The tests do not get old: they also pass with the clock 400 days ahead.
 - [x] There is no key or password in the repository. The AI runs in the browser, so there is none to hide.
 - [x] The page cannot send a receipt anywhere. One line in `index.html` forbids it, and a test checks that no request goes out.
-- [x] It works inside a folder. The address is `/papelito-canta/` and not the root of the site, so I ran the browser tests like that too.
+- [x] It works inside a folder. The address is `/show-me-the-receipts/` and not the root of the site, so I ran the browser tests like that too.
 - [x] It works without AI, without storage, at 320 pixels wide, with the keyboard alone and with reduced motion.
 - [x] The licenses of the typefaces and of the code are in the repository.
 - [x] The AI of Chrome was measured against the exam, and the README has [the results](README.md#is-it-better-than-the-rules).

@@ -161,6 +161,7 @@ footer a { color: var(--yellow); }
   body { padding: 28px 24px 44px; }
   .head { grid-template-columns: 7fr 5fr; position: relative; }
   .name { padding: 24px 86px 34px 24px; }
+  h1 { font-size: min(11vw, 132px); }  /* two lines, also where the column is narrow */
   .letter { position: absolute; top: -2px; left: calc(100% * 7 / 12); translate: -50%; }
   .letter::before { display: none; }
   .letter .hand { width: 100px; height: 55px; }

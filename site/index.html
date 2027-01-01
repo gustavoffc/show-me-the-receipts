@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page can only load its own files, and cannot send anything anywhere: a receipt pasted here stays here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://gustavoffc.github.io/papelito-canta/; font-src 'self' https://gustavoffc.github.io/papelito-canta/; img-src 'self' https://gustavoffc.github.io/papelito-canta/; base-uri 'none'; form-action 'none'">
-<title>Papelito canta: receipts without made-up numbers</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://gustavoffc.github.io/show-me-the-receipts/; font-src 'self' https://gustavoffc.github.io/show-me-the-receipts/; img-src 'self' https://gustavoffc.github.io/show-me-the-receipts/; base-uri 'none'; form-action 'none'">
+<title>Show Me the Receipts: expenses without made-up numbers</title>
 <meta name="description" content="Paste a receipt and get an expense ready to save. The AI of your browser points at the lines, and every value is copied from the paper, so it cannot make up a number.">
-<meta property="og:title" content="Papelito canta">
+<meta property="og:title" content="Show Me the Receipts">
 <meta property="og:description" content="Reads a receipt and cannot make up a number: the AI only points at the lines.">
-<meta property="og:image" content="https://gustavoffc.github.io/papelito-canta/img/share.png">
+<meta property="og:image" content="https://gustavoffc.github.io/show-me-the-receipts/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/saira-extra-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 
 <header class="head">
   <div class="name">
-    <h1 lang="es">Papelito canta</h1>
+    <h1>Show Me the Receipts</h1>
     <p>It reads a receipt and cannot make up a number: the AI only points at the lines, and every value is copied from the paper.</p>
   </div>
   <div class="letter" aria-hidden="true"><svg class="hand"><use href="#hand"/></svg></div>
@@ -126,17 +126,17 @@
       <ul id="saved"></ul>
       <div class="sums">
         <dl id="totals"></dl>
-        <a class="button" id="csv" download="papelito-canta.csv">Download for Excel (CSV)</a>
+        <a class="button" id="csv" download="show-me-the-receipts.csv">Download for Excel (CSV)</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>In Argentina, “<span lang="es">papelito canta</span>” is what you say when the proof is on paper. Nothing you paste here leaves this computer: the page is not allowed to send it anywhere.</p>
-  <p>Made by Gustavo Fernández Calvi for the Front-end AI Engineering track of FlyRank. <a href="https://github.com/gustavoffc/papelito-canta">How it works, and the code</a></p>
+  <p>“Show me the receipts” is what you say when you want proof. In Argentina we say “<span lang="es">papelito canta</span>”: the paper sings. Nothing you paste here leaves this computer: the page is not allowed to send it anywhere.</p>
+  <p>Made by Gustavo Fernández Calvi for the Front-end AI Engineering track of FlyRank. <a href="https://github.com/gustavoffc/show-me-the-receipts">How it works, and the code</a></p>
 </footer>
 
-<noscript><p class="noscript">Papelito canta needs JavaScript to read a receipt.</p></noscript>
+<noscript><p class="noscript">This page needs JavaScript to read a receipt.</p></noscript>
 </body>
 </html>

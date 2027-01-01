@@ -281,7 +281,7 @@ test("the list can be taken to Excel", { skip }, async () => {
   await page.run(click, "Save expense");
   const { link, name, content } = await page.run(async () => ({ link: document.getElementById("csv").href, name: document.getElementById("csv").download, content: await file.text() }));
   assert.match(link, /^blob:/);
-  assert.equal(name, "papelito-canta.csv");
+  assert.equal(name, "show-me-the-receipts.csv");
   assert.ok(content.endsWith(`${IN_CODE};LIMPIEZA EL CARPINCHO SRL;30-12345678-1;0003-00001234;Cleaning;35000,00`), content);
 });
 

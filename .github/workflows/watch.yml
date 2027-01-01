@@ -21,4 +21,4 @@ jobs:
           node-version: 24
       - run: npm run test:browser
         env:
-          PAGE: https://gustavoffc.github.io/papelito-canta/
+          PAGE: https://gustavoffc.github.io/show-me-the-receipts/
