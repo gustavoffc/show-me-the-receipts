@@ -135,7 +135,7 @@ I also broke the code on purpose in 19 ways, one at a time. One of them went unn
 
 ```
 $ npm test
-57 pass, 0 fail
+59 pass, 0 fail
 
 file           lines  branches  functions
 ai.js         100.00    100.00     100.00
@@ -146,8 +146,8 @@ find.js       100.00    100.00     100.00
 format.js     100.00    100.00      50.00
 read.js       100.00    100.00     100.00
 receipt.js    100.00    100.00     100.00
-rules.js      100.00     97.78     100.00
-all files     100.00     99.24      97.94
+rules.js      100.00     97.83     100.00
+all files     100.00     99.25      97.94
 
 $ npm run test:browser
 ✔ with the keyboard alone: paste, read, save, and it is still there tomorrow
@@ -172,15 +172,15 @@ $ npm run test:browser
 
 file                  lines
 ai.js                   100
-app.js                   97
+app.js                 96.4
 book.js                95.6
 check.js               82.2
 examples.js             100
-find.js                86.1
+find.js                86.7
 format.js               100
 read.js                92.3
-receipt.js             92.1
-rules.js               90.5
+receipt.js             93.7
+rules.js               90.7
 views/book.js           100
 views/copy.js           100
 views/dom.js            100
@@ -199,7 +199,7 @@ views/reader.js         100
 ## What it does not do
 
 - It reads text, not photos or PDF files. You have to copy the text first.
-- It knows receipts from Argentina: pesos, tax IDs with 11 digits, the day before the month.
+- It reads receipts in Spanish and in English, but it knows the ones from Argentina: every amount is in pesos, tax IDs have 11 digits, and the day goes before the month.
 - It does not read amounts written in words ("cuarenta mil") or without the word "mil" ("te lo dejo en 310"). In the second case it asks if they meant 310.000.
 - When a name is inside a sentence ("le escribe Elsa, la dueña del salón"), it copies the whole sentence and you have to trim it.
 - The list lives in one browser. If you clear its data, it is gone, so download the file for Excel.

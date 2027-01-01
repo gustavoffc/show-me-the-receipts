@@ -21,7 +21,7 @@ Before publishing:
 - [x] It works without AI, without storage, at 320 pixels wide, with the keyboard alone and with reduced motion.
 - [x] The licenses of the typefaces and of the code are in the repository.
 - [ ] The AI of Chrome was measured against the exam, and the README has the results.
-- [ ] GitHub Pages is set to publish from GitHub Actions.
+- [x] GitHub Pages is set to publish from GitHub Actions.
 
 After publishing:
 

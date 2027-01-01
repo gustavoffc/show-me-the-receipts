@@ -22,6 +22,8 @@ test("money: the way people say it", () => {
   assert.deepEqual(values("son 85 mil 500"), [85500]);
   assert.deepEqual(values("sale 1,5 palos"), [1500000]);
   assert.deepEqual(values("2 millones"), [2000000]);
+  assert.deepEqual(values("I can do 150 thousand"), [150000]);
+  assert.deepEqual(values("1.5 million"), [1500000]);
 });
 
 test("money: numbers that are something else", () => {
@@ -81,6 +83,10 @@ test("date: without a year it takes the last one that already passed, and says s
   const today = new Date(2026, 11, 31);
   assert.deepEqual(date("el 9 de diciembre", today), { iso: "2026-12-09", yearMissing: true });
   assert.deepEqual(date("5 de enero", new Date(2026, 0, 2)), { iso: "2025-01-05", yearMissing: true });
+  assert.deepEqual(date("I came by on December 9", today), { iso: "2026-12-09", yearMissing: true });
+  assert.deepEqual(date("Dec 9th in the morning", today), { iso: "2026-12-09", yearMissing: true });
+  assert.equal(date("Rent for January 2027", today), null);
+  assert.equal(date("un set 3 mancuernas", today), null);  // "set" is also September in Spanish
 });
 
 test("receiptNumber: the official one, the split one and the simple one", () => {
@@ -88,6 +94,9 @@ test("receiptNumber: the official one, the split one and the simple one", () => 
   assert.equal(receiptNumber("Punto de Venta: 00003 Comp. Nro: 00001234"), "00003-00001234");
   assert.equal(receiptNumber("Invoice #INV-1042"), "INV-1042");
   assert.equal(receiptNumber("Recibo Nro. 158"), "158");
+  assert.equal(receiptNumber("Invoice number: FG-2231"), "FG-2231");
+  assert.equal(receiptNumber("Receipt No 158"), "158");
+  assert.equal(receiptNumber("Account number: 55443322"), "");
   assert.equal(receiptNumber("00000087"), "00000087");
   assert.equal(receiptNumber("TOTAL $ 45.000,00"), "");
   assert.equal(receiptNumber("CAE N°: 75123456789012"), "");
@@ -107,5 +116,7 @@ test("supplierName: how people sign a message", () => {
   assert.equal(supplierName("Hola, soy Tati la de las redes."), "Tati la de las redes");
   assert.equal(supplierName("Saludos, Nico Refrigeración"), "Nico Refrigeración");
   assert.equal(supplierName("This is Dana from Northwind Mats"), "Northwind Mats");
+  assert.equal(supplierName("Thanks, Nick from Motors and Belts"), "Motors and Belts");
+  assert.equal(supplierName("Cheers, Martha"), "Martha");
   assert.equal(supplierName("Herrería Los Hermanos S.A."), "Herrería Los Hermanos S.A.");
 });

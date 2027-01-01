@@ -12,11 +12,13 @@ const YEAR_FIRST = /(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/;
 const DAY_FIRST = /(?<!\d)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?!\d)/;
 const DAY_MONTH = new RegExp(`(?<!\\d)(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:de\\s+)?(${MONTH})\\b\\.?(?:,?\\s+(?:del?\\s+)?(\\d{4}))?`, "i");
 const MONTH_DAY = new RegExp(`\\b(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})`, "i");
+// "December 9", without the year. Only English names: in Spanish, "set 3" can be a set of three, and "mar 3" a Tuesday
+const ENGLISH_DAY = /\b(january|jan|february|feb|march|april|apr|may|june|jun|july|jul|august|aug|september|sept|october|oct|november|nov|december|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i;
 const TIME = /(?<!\d)\d{1,2}:\d{2}(?::\d{2})?(?!\d)/;
 
 const OFFICIAL_NUMBER = /(?<!\d)(\d{4,5})\s*-\s*(\d{8})(?!\d)/;
 const SPLIT_NUMBER = /punto de venta:?\s*(\d{4,5}).{0,30}?n(?:ro|[uú]mero|[°º])\.?:?\s*(\d{1,8})/i;
-const SIMPLE_NUMBER = /(?:\bn[°º]|\bnro\b|\bn[uú]mero\b|\bno\.|#|\bfactura\b|\bticket\b|\brecibo\b|\bremito\b|\binvoice\b|\breceipt\b)[\s.:°º#]*(?:n[°º]|nro|no\.)?[\s.:#]*((?:[a-z]{1,4}-)?\d[\d-]{1,14})(?![\d.,]*\d)/i;
+const SIMPLE_NUMBER = /(?:\bn[°º]|\bnro\b|\bn[uú]mero\b|\bno\.|#|\bfactura\b|\bticket\b|\brecibo\b|\bremito\b|\binvoice\b|\breceipt\b)[\s.:°º#]*(?:n[°º]|nro|no\b|number)?[\s.:#]*((?:[a-z]{1,4}-)?\d[\d-]{1,14})(?![\d.,]*\d)/i;
 
 // Everything that has digits and is not money. It is taken out before looking for amounts.
 const NOT_MONEY = [
@@ -26,8 +28,8 @@ const NOT_MONEY = [
   /\d{9,}/,
 ].map(pattern => new RegExp(pattern.source, pattern.flags + "g"));
 
-const AMOUNT = /(?<![\d.,])(u\$s|us\$|u\$d|usd|ars|\$)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?![\d])(?:[.,]-)?(?:\s*(millones|mill[oó]n|mil|lucas?|palos?|k)\b(?:\s+(\d{3})\b)?)?(\s*(?:d[oó]lares|usd)\b)?/gi;
-const TIMES = { mil: 1e3, luca: 1e3, lucas: 1e3, k: 1e3, palo: 1e6, palos: 1e6, millon: 1e6, "millón": 1e6, millones: 1e6 };
+const AMOUNT = /(?<![\d.,])(u\$s|us\$|u\$d|usd|ars|\$)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?![\d])(?:[.,]-)?(?:\s*(millones|mill[oó]n|million|mil|thousand|lucas?|palos?|k)\b(?:\s+(\d{3})\b)?)?(\s*(?:d[oó]lares|usd)\b)?/gi;
+const TIMES = { mil: 1e3, thousand: 1e3, luca: 1e3, lucas: 1e3, k: 1e3, palo: 1e6, palos: 1e6, millon: 1e6, "millón": 1e6, million: 1e6, millones: 1e6 };
 
 /** "45.000,00" and "45,000.00" are the same amount. The last separator is for cents only when one or two digits follow it. */
 function toNumber(text) {
@@ -82,14 +84,17 @@ export function date(line, today = new Date()) {
     return b > 12 ? answer(year, a, b) : answer(year, b, a);  // 12/25/2026 can only be a date with the month first
   }
   if ((found = MONTH_DAY.exec(line))) return answer(+found[3], monthOf(found[1]), +found[2]);
+
+  let day, month;
   if ((found = DAY_MONTH.exec(line))) {
-    const day = +found[1], month = monthOf(found[2]);
+    [day, month] = [+found[1], monthOf(found[2])];
     if (found[3]) return answer(+found[3], month, day);
-    const passed = new Date(today.getFullYear(), month - 1, day) <= today;
-    const iso = realDate(today.getFullYear() - (passed ? 0 : 1), month, day);
-    return iso && { iso, yearMissing: true };
-  }
-  return null;
+  } else if ((found = ENGLISH_DAY.exec(line))) [day, month] = [+found[2], monthOf(found[1])];
+  else return null;
+
+  const passed = new Date(today.getFullYear(), month - 1, day) <= today;
+  const iso = realDate(today.getFullYear() - (passed ? 0 : 1), month, day);
+  return iso && { iso, yearMissing: true };
 }
 
 export function receiptNumber(line) {
@@ -99,8 +104,8 @@ export function receiptNumber(line) {
   return (SIMPLE_NUMBER.exec(line) ?? /^\W*(\d[\d-]{2,14})\W*$/.exec(line))?.[1] ?? "";
 }
 
-// How people introduce themselves or say goodbye in a message: "Soy Ana de Brillo Total", "Saludos, Nico"
-const SIGNED = /^.*?\b(?:soy|habla|this is|abrazos?|saludos|besos|regards)\b[.,!]*\s+(?:\p{Lu}\p{L}+ (?:de|from) (?=\p{Lu}))?/iu;
+// How people introduce themselves or say goodbye in a message: "Soy Ana de Brillo Total", "Saludos, Nico", "Thanks, Nick"
+const SIGNED = /^.*?\b(?:soy|habla|this is|abrazos?|saludos|besos|regards|cheers|thanks)\b[.,!]*\s+(?:\p{Lu}\p{L}+ (?:de|from) (?=\p{Lu}))?/iu;
 
 /** The name in a line, without the label before it and without the numbers around it. */
 export function supplierName(line) {

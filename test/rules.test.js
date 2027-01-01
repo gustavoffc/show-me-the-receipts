@@ -29,6 +29,15 @@ test("rules: without the word total, they only point when there is one amount", 
   assert.equal(point("la correa 20 mil\nel motor 60 mil\ncon todo queda en 95 mil").total, 0);
 });
 
+test("rules: a message in English", () => {
+  const pointed = point("Hi! The treadmill repair was 180 thousand\nI came by on December 9\nThanks, Nick from Motors and Belts");
+  assert.deepEqual(pointed, { supplier: 3, taxId: 0, number: 0, date: 2, total: 1, category: "repairs" });
+});
+
+test("rules: a ticket that says thanks is not signed by anybody", () => {
+  assert.equal(point("Corner Hardware Store\nTotal $ 3.600\nThanks for your purchase\nTHANKS, COME AGAIN").supplier, 1);
+});
+
 test("rules: what is not on the paper is 0", () => {
   assert.deepEqual(point("gracias"), { supplier: 0, taxId: 0, number: 0, date: 0, total: 0, category: "other" });
 });

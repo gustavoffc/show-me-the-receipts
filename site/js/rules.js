@@ -9,7 +9,8 @@ const NAMED = /^(?:raz[oó]n social|apellido y nombre|nombre|proveedor|emisor|ve
 const OTHER_DATE = /inicio|venc|vto|v[aá]lido|per[ií]odo|due/i;
 const DATED = /fecha|emi|date|issued/i;
 const TOTAL = /\btotal\b|\bimporte\b|a pagar|amount due/i;
-const SIGNED = /\b(?:soy|habla|this is|abrazos?|saludos|regards)\b.*\p{Lu}/iu;
+const SIGNED = /\b(?:soy|habla|this is|abrazos?|saludos|regards|cheers)\b.*\p{Lu}/iu;
+const THANKED = /\b[Tt]hanks, \p{Lu}/u;  // "Thanks, Nick" is a signature, and "Thanks for your purchase" is not
 
 const KIND = {
   rent: /alquiler|expensas|\brent\b/i,
@@ -31,7 +32,7 @@ export function pointWithRules(lines) {
   const withMoney = lines.flatMap((line, i) => (money(line).some(one => one.sure > 1) ? i + 1 : []));
 
   return {
-    supplier: first(line => NAMED.test(line) && ours(line), line => SIGNED.test(line), line => titled(line) && !HEADING.test(line) && ours(line)),
+    supplier: first(line => NAMED.test(line) && ours(line), line => SIGNED.test(line) || THANKED.test(line), line => titled(line) && !HEADING.test(line) && ours(line)),
     taxId: first(line => taxId(line) && ours(line)),
     number: first(line => receiptNumber(line) && /\p{L}|-/u.test(line)),  // a number alone can be anything
     date: first(line => date(line) && DATED.test(line) && !OTHER_DATE.test(line), line => date(line) && !OTHER_DATE.test(line)),
