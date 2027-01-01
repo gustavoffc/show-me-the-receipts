@@ -1,0 +1,41 @@
+// Points at a receipt with simple rules, for browsers without AI. The answer has the same shape as the one of the AI:
+// for each thing, the number of its line, or 0 when the paper does not say it.
+
+import { bestMoney, date, money, receiptNumber, supplierName, taxId } from "./find.js";
+
+const CUSTOMER = /cliente|se[ñn]or|titular|locatario|recib[ií] de|customer|bill to/i;
+const HEADING = /^\W*(?:original|duplicado|triplicado|factura|tique|ticket|recibo|remito|presupuesto|liquidaci[oó]n|cod\b|invoice|receipt|hola|buenas|buen d[ií]a|hi\b)|^.$/i;
+const NAMED = /^(?:raz[oó]n social|apellido y nombre|nombre|proveedor|emisor|vendedor|locador|supplier|seller|from)\b.*:/i;
+const OTHER_DATE = /inicio|venc|vto|v[aá]lido|per[ií]odo|due/i;
+const DATED = /fecha|emi|date|issued/i;
+const TOTAL = /\btotal\b|\bimporte\b|a pagar|amount due/i;
+const SIGNED = /\b(?:soy|habla|this is|abrazos?|saludos|regards)\b.*\p{Lu}/iu;
+
+const KIND = {
+  rent: /alquiler|expensas|\brent\b/i,
+  utilities: /kwh|energ[ií]a|internet|\bmegas\b|\bagua\b|\bgas\b|electric/i,
+  cleaning: /limpieza|lavandina|detergente|desinfectante|cleaning/i,
+  repairs: /reparaci|arregl|mantenimiento|mano de obra|correa|repuesto|repair/i,
+  equipment: /mancuerna|barra|discos|colchoneta|\brack\b|barbell|dumbbell|\bmats?\b/i,
+  advertising: /volantes|flyers?|cartel|campa[ñn]a|instagram|publicidad|advertising/i,
+};
+
+export function pointWithRules(lines) {
+  const first = (...tries) => tries.map(fits => lines.findIndex(fits) + 1).find(Boolean) ?? 0;
+  const ours = line => !CUSTOMER.test(line);
+  const titled = line => supplierName(line).split(" ").every(word => word.length > 0 && (word.length < 4 || !/^\p{Ll}/u.test(word)));  // names have capital letters
+
+  const amount = i => bestMoney(lines[i]) ?? (lines[i + 1] ? bestMoney(lines[i + 1]) : null);
+  const totals = lines.map((line, i) => ({ i, value: TOTAL.test(line) && !/sub\s?-?total/i.test(line) ? amount(i)?.value ?? 0 : 0 }));
+  const biggest = totals.reduce((best, next) => (next.value > best.value ? next : best), { i: -1, value: 0 });
+  const withMoney = lines.flatMap((line, i) => (money(line).some(one => one.sure > 1) ? i + 1 : []));
+
+  return {
+    supplier: first(line => NAMED.test(line) && ours(line), line => SIGNED.test(line), line => titled(line) && !HEADING.test(line) && ours(line)),
+    taxId: first(line => taxId(line) && ours(line)),
+    number: first(line => receiptNumber(line) && /\p{L}|-/u.test(line)),  // a number alone can be anything
+    date: first(line => date(line) && DATED.test(line) && !OTHER_DATE.test(line), line => date(line) && !OTHER_DATE.test(line)),
+    total: biggest.i + 1 || (withMoney.length === 1 ? withMoney[0] : 0),
+    category: Object.keys(KIND).find(kind => lines.some(line => KIND[kind].test(line))) ?? "other",
+  };
+}
