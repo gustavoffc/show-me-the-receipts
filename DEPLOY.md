@@ -13,14 +13,14 @@ Every push to `main` starts [publish.yml](.github/workflows/publish.yml), which 
 Before publishing:
 
 - [x] `npm test` and `npm run test:browser` pass.
-- [x] The tests can fail: I broke the code in 19 ways and they notice all of them. On GitHub they cannot be skipped.
+- [x] The tests can fail: I broke the code in 21 ways and they notice all of them. On GitHub they cannot be skipped.
 - [x] The tests do not get old: they also pass with the clock 400 days ahead.
 - [x] There is no key or password in the repository. The AI runs in the browser, so there is none to hide.
 - [x] The page cannot send a receipt anywhere. One line in `index.html` forbids it, and a test checks that no request goes out.
 - [x] It works inside a folder. The address is `/papelito-canta/` and not the root of the site, so I ran the browser tests like that too.
 - [x] It works without AI, without storage, at 320 pixels wide, with the keyboard alone and with reduced motion.
 - [x] The licenses of the typefaces and of the code are in the repository.
-- [ ] The AI of Chrome was measured against the exam, and the README has the results.
+- [x] The AI of Chrome was measured against the exam, and the README has [the results](README.md#is-it-better-than-the-rules).
 - [x] GitHub Pages is set to publish from GitHub Actions.
 
 After publishing:

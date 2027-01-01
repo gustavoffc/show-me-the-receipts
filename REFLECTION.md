@@ -12,7 +12,9 @@ The idea did not save me from the old mistake either. When the answer was 0, "th
 
 My own rules. With the 20 receipts that I had while I wrote them, they found 15 totals of 20 and every category. With 20 new receipts, they found 8 totals and 9 categories. The code was the same. Without noticing, I had written rules for my examples and not for receipts. I had read about this in machine learning, but it is different when the number that falls is yours.
 
-It also answered a question of the assignment, if the AI is useful here or is an ornament. Where the rules get 20 of 20, like the tax ID, I do not need it. Where they get 8 of 20, I do.
+It also answered a question of the assignment, if the AI is useful here or is an ornament. Where the rules get 20 of 20, like the tax ID, I do not need it. Where they get 8 of 20, I do: the AI found between 15 and 19 of those totals.
+
+But that was not its first result. All my tests were green, I opened the page in my Chrome, and with my own example the AI left the date and the total empty. The tests could not see it, because in them the AI is a stand-in. And the problem was not that the AI is small. I was asking it for things that were not there, showing it an example full of zeros, and offering it the 30 of "December 30" as if it were money. It got better when I gave it less to do.
 
 ## What I would do differently
 

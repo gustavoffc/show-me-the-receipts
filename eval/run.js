@@ -30,7 +30,8 @@ if (profile) {
     if (done !== last) console.log(`downloading the AI: ${last = done}%`);
     await new Promise(next => setTimeout(next, 5000));
   }
-  readers["the AI"] = lines => page.run(async lines => (await import("/js/ai.js")).pointWithAi(lines), lines);
+  const ai = lines => page.run(async lines => (await import("/js/ai.js")).pointWithAi(lines), lines);
+  for (const time of ["first", "second", "third"]) readers[`the AI, ${time} time`] = ai;  // it does not always answer the same
 }
 
 const report = { date: new Date().toISOString().slice(0, 10), sets: {} };

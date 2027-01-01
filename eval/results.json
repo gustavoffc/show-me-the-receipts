@@ -1,0 +1,640 @@
+{
+  "date": "2027-01-01",
+  "sets": {
+    "exam": {
+      "a perfect finger": {
+        "table": {
+          "supplier": {
+            "right": 18,
+            "missed": 2,
+            "wrong": 0
+          },
+          "taxId": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "number": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "date": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "total": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "category": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "mistakes": [
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 310000
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "supplier",
+            "result": "missed",
+            "given": "",
+            "right": "Elsa"
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "supplier",
+            "result": "missed",
+            "given": "",
+            "right": "Palo Santo Yoga Store"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "number",
+            "result": "missed",
+            "given": "",
+            "right": "PXW-88120"
+          }
+        ],
+        "seconds": 0
+      },
+      "simple rules": {
+        "table": {
+          "supplier": {
+            "right": 16,
+            "missed": 1,
+            "wrong": 3
+          },
+          "taxId": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "number": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "date": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "total": {
+            "right": 8,
+            "missed": 9,
+            "wrong": 3
+          },
+          "category": {
+            "right": 9,
+            "missed": 0,
+            "wrong": 11
+          }
+        },
+        "mistakes": [
+          {
+            "receipt": 1,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 63000
+          },
+          {
+            "receipt": 3,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 58000
+          },
+          {
+            "receipt": 3,
+            "kind": "message",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 340000,
+            "right": 310000
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "supplier",
+            "result": "missed",
+            "given": "",
+            "right": "Elsa"
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "rent"
+          },
+          {
+            "receipt": 6,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Abrazo",
+            "right": "Jere Aerosol"
+          },
+          {
+            "receipt": 6,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 180000
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "you owe us $ 108.000",
+            "right": "Palo Santo Yoga Store"
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 108000
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "equipment"
+          },
+          {
+            "receipt": 8,
+            "kind": "message",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 95000
+          },
+          {
+            "receipt": 9,
+            "kind": "message",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 11,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 12,
+            "kind": "ticket",
+            "field": "total",
+            "result": "wrong",
+            "given": 19000,
+            "right": 17100
+          },
+          {
+            "receipt": 12,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 13,
+            "kind": "invoice",
+            "field": "category",
+            "result": "wrong",
+            "given": "utilities",
+            "right": "repairs"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "number",
+            "result": "missed",
+            "given": "",
+            "right": "PXW-88120"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 45.2
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "advertising"
+          },
+          {
+            "receipt": 16,
+            "kind": "invoice",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "repairs"
+          },
+          {
+            "receipt": 17,
+            "kind": "bill",
+            "field": "total",
+            "result": "wrong",
+            "given": 63800,
+            "right": 61950
+          },
+          {
+            "receipt": 17,
+            "kind": "bill",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "utilities"
+          },
+          {
+            "receipt": 18,
+            "kind": "bill",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 32000
+          },
+          {
+            "receipt": 18,
+            "kind": "bill",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "utilities"
+          },
+          {
+            "receipt": 19,
+            "kind": "bill",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 196000
+          },
+          {
+            "receipt": 20,
+            "kind": "bill",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Resistencia",
+            "right": "Omar Falcón"
+          },
+          {
+            "receipt": 20,
+            "kind": "bill",
+            "field": "total",
+            "result": "missed",
+            "given": "",
+            "right": 650000
+          }
+        ],
+        "seconds": 0
+      },
+      "the AI, first time": {
+        "table": {
+          "supplier": {
+            "right": 17,
+            "missed": 0,
+            "wrong": 3
+          },
+          "taxId": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "number": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "date": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "total": {
+            "right": 17,
+            "missed": 0,
+            "wrong": 3
+          },
+          "category": {
+            "right": 19,
+            "missed": 0,
+            "wrong": 1
+          }
+        },
+        "mistakes": [
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Te hice precio: 310",
+            "right": "Sonido Taragüí"
+          },
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 310,
+            "right": 310000
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Muchas gracias",
+            "right": "Elsa"
+          },
+          {
+            "receipt": 6,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 90000,
+            "right": 180000
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Best, Palo Santo Yoga Store",
+            "right": "Palo Santo Yoga Store"
+          },
+          {
+            "receipt": 12,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "other",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "number",
+            "result": "missed",
+            "given": "",
+            "right": "PXW-88120"
+          },
+          {
+            "receipt": 20,
+            "kind": "bill",
+            "field": "total",
+            "result": "wrong",
+            "given": 88,
+            "right": 650000
+          }
+        ],
+        "seconds": 0.85
+      },
+      "the AI, second time": {
+        "table": {
+          "supplier": {
+            "right": 18,
+            "missed": 0,
+            "wrong": 2
+          },
+          "taxId": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "number": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "date": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "total": {
+            "right": 19,
+            "missed": 0,
+            "wrong": 1
+          },
+          "category": {
+            "right": 18,
+            "missed": 0,
+            "wrong": 2
+          }
+        },
+        "mistakes": [
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 310,
+            "right": 310000
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Muchas gracias",
+            "right": "Elsa"
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Best, Palo Santo Yoga Store",
+            "right": "Palo Santo Yoga Store"
+          },
+          {
+            "receipt": 10,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "utilities",
+            "right": "other"
+          },
+          {
+            "receipt": 12,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "utilities",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "number",
+            "result": "missed",
+            "given": "",
+            "right": "PXW-88120"
+          }
+        ],
+        "seconds": 0.82
+      },
+      "the AI, third time": {
+        "table": {
+          "supplier": {
+            "right": 18,
+            "missed": 0,
+            "wrong": 2
+          },
+          "taxId": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "number": {
+            "right": 19,
+            "missed": 1,
+            "wrong": 0
+          },
+          "date": {
+            "right": 20,
+            "missed": 0,
+            "wrong": 0
+          },
+          "total": {
+            "right": 15,
+            "missed": 0,
+            "wrong": 5
+          },
+          "category": {
+            "right": 18,
+            "missed": 0,
+            "wrong": 2
+          }
+        },
+        "mistakes": [
+          {
+            "receipt": 4,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 310,
+            "right": 310000
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Muchas gracias",
+            "right": "Elsa"
+          },
+          {
+            "receipt": 5,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 80000,
+            "right": 780000
+          },
+          {
+            "receipt": 6,
+            "kind": "message",
+            "field": "total",
+            "result": "wrong",
+            "given": 90000,
+            "right": 180000
+          },
+          {
+            "receipt": 7,
+            "kind": "message",
+            "field": "supplier",
+            "result": "wrong",
+            "given": "Best, Palo Santo Yoga Store",
+            "right": "Palo Santo Yoga Store"
+          },
+          {
+            "receipt": 10,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "utilities",
+            "right": "other"
+          },
+          {
+            "receipt": 11,
+            "kind": "ticket",
+            "field": "total",
+            "result": "wrong",
+            "given": 12,
+            "right": ""
+          },
+          {
+            "receipt": 12,
+            "kind": "ticket",
+            "field": "category",
+            "result": "wrong",
+            "given": "utilities",
+            "right": "cleaning"
+          },
+          {
+            "receipt": 14,
+            "kind": "invoice",
+            "field": "number",
+            "result": "missed",
+            "given": "",
+            "right": "PXW-88120"
+          },
+          {
+            "receipt": 20,
+            "kind": "bill",
+            "field": "total",
+            "result": "wrong",
+            "given": 88,
+            "right": 650000
+          }
+        ],
+        "seconds": 0.84
+      }
+    }
+  }
+}

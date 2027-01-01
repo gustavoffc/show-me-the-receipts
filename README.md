@@ -36,10 +36,10 @@ Then open http://localhost:8080. The project has no dependencies, so `npm instal
 ```mermaid
 flowchart LR
   T["What you paste"] --> L["Numbered lines"]
-  L --> A["AI of the browser"]
   L --> R["Simple rules"]
-  A -- "line numbers" --> C["Copies the value<br>of each line"]
-  R -- "line numbers, if there is<br>no AI or it fails" --> C
+  L --> A["AI of the browser"]
+  R -- "lines of the tax ID, number and date,<br>and of everything if there is<br>no AI or it fails" --> C["Copies the value<br>of each line"]
+  A -- "lines of the supplier and the total,<br>and of what the rules did not find" --> C
   C --> K["Checks with reasons"]
   K --> P["You look, correct<br>and save"]
   P --> B["List in this browser,<br>and a file for Excel"]
@@ -52,7 +52,7 @@ There is no framework and no build step: the folder `site/` is published as it i
 | `receipt.js` | Cuts the text into numbered lines, and copies the value of each line that was pointed at |
 | `find.js` | Reads amounts, dates, tax IDs and names inside one line. It knows that `45.000,00`, `45,000.00` and `45 mil` are the same |
 | `ai.js` | Asks the AI of the browser which lines to copy |
-| `rules.js` | Answers the same question with simple rules, for browsers without AI |
+| `rules.js` | Finds what has a fixed form, says which lines can have each thing, and does all the pointing in browsers without AI |
 | `read.js` | Chooses who points, and what to do when the AI fails, takes too long or is stopped |
 | `check.js` | Decides if the expense can be saved, and gives every reason why not |
 | `book.js` | Saves the list in this browser, adds it up and makes the file for Excel |
@@ -82,10 +82,16 @@ The receipt goes in with its lines numbered:
 And the answer has this shape, which the browser enforces with a JSON schema:
 
 ```json
-{ "supplier": 5, "taxId": 0, "number": 0, "date": 3, "total": 2, "category": "repairs" }
+{ "supplier": 5, "total": 2, "category": "repairs" }
 ```
 
-Zero means "the paper does not say it". The [prompt](site/js/ai.js) explains each field in one sentence, most of them with what it is **not** ("the final amount to pay, not an old price"), and includes two receipts already solved.
+![The message of the example, read by the AI of Chrome: the total points at line 2, the date at line 3 and the supplier at line 5](docs/img/ai.png)
+
+The schema is made for each receipt. It only has the lines where the code can read that kind of thing: here the total can be line 1 or 2, because the others have no amount. Zero means "none of them". The date is not in the answer because the rules already found it. They look for the tax ID, the number and the date, which have a fixed form, and the AI is only asked for one of those when the rules do not find it and some line could have it.
+
+The [prompt](site/js/ai.js) explains each thing in one sentence, most of them with what it is **not** ("the final amount to pay, not an old price"), and includes two receipts already solved.
+
+It was not like this at first. I asked for everything, and the first time I used the real AI with this message it left the date and the total empty. Two things were wrong, and both were mine. One of the solved receipts had a 0 for the tax ID, the number and the date, and the AI went on writing zeros. And my code read the 30 of "December 30" as 30 pesos, so that line looked like a total. Now the AI gets fewer questions, and only possible answers.
 
 ### Why line numbers
 
@@ -117,25 +123,29 @@ Right answers in the exam, out of 20:
 | | Supplier | Tax ID | Number | Date | Total | Category |
 |---|---|---|---|---|---|---|
 | Simple rules | 16 | 20 | 19 | 20 | **8** | **9** |
-| The AI of Chrome | not measured yet | | | | | |
+| The AI of Chrome, first time | 17 | 20 | 19 | 20 | **17** | **19** |
+| The AI of Chrome, second time | 18 | 20 | 19 | 20 | **19** | **18** |
+| The AI of Chrome, third time | 18 | 20 | 19 | 20 | **15** | **18** |
 | A finger that never fails | 18 | 20 | 19 | 20 | 19 | 20 |
 
-The rules do well with what has a fixed shape, and fail when somebody has to understand the text: "de lista está 340 mil", "perdón, 58 mil". That is the part I give to the AI. The last row is how far this idea can go: even pointing at the right line every time, the code cannot copy 4 of the 120 values.
+The rules do well with what has a fixed shape, and fail when somebody has to understand the text: "de lista está 340 mil", "perdón, 58 mil". That is the part I give to the AI. It took the exam three times in a row because it does not always answer the same, and I did not change how it reads after seeing the results. Of the 120 values it gets 110 to 114 right, and the rules get 92. The last row is how far this idea can go: even pointing at the right line every time, the code cannot copy 4 of them.
 
-`npm run eval` repeats these numbers. `npm run eval <folder>` also measures the AI, in a Chrome with its own profile inside that folder, and downloads the AI there.
+When it is wrong about the total, it points at another number of the same receipt, like an old price, and that looks right. That is why the page shows the line next to each value. On my computer, with a graphics card of 12 GB, each receipt takes 0.8 seconds, and about 7 the first time, while Chrome loads the AI.
+
+`npm run eval` repeats the numbers of the rules. `npm run eval <folder>` also measures the AI, in a Chrome with its own profile inside that folder, and downloads the AI there. The results of this table, with every mistake, are in [eval/results.json](eval/results.json).
 
 ## Tests
 
-`npm test` covers the logic: 100% of the lines of every file that does not draw on the screen. `npm run test:browser` opens a real Chrome and does what a person does: paste, read, correct, save, delete and undo, with the keyboard alone, at 320 pixels, with the AI failing, with the storage blocked. All the files of `views/` run completely there. In those tests the AI is a stand-in, because they check the page and not the AI. The AI is measured in `eval/`.
+`npm test` covers the logic: 100% of the lines of every file that does not draw on the screen. `npm run test:browser` opens a real Chrome and does what a person does: paste, read, correct, save, delete and undo, with the keyboard alone, at 320 pixels, with the AI failing, with the storage blocked. All the files of `views/` run completely there. In those tests the AI is a stand-in, because they check the page and not the AI. So they were all green the day that the real one left a total empty. The real one is measured in `eval/`.
 
-I also broke the code on purpose in 19 ways, one at a time. One of them went unnoticed, and that showed that my test about the width of the page could never fail on a phone. Behind it there was a real error. Now the tests notice all of them.
+I also broke the code on purpose in 21 ways, one at a time. One of them went unnoticed, and that showed that my test about the width of the page could never fail on a phone. Behind it there was a real error. Now the tests notice all of them.
 
 <details>
 <summary>Output of both</summary>
 
 ```
 $ npm test
-61 pass, 0 fail
+66 pass, 0 fail
 
 file           lines  branches  functions
 ai.js         100.00    100.00     100.00
@@ -146,8 +156,8 @@ find.js       100.00    100.00     100.00
 format.js     100.00    100.00      50.00
 read.js       100.00    100.00     100.00
 receipt.js    100.00    100.00     100.00
-rules.js      100.00     97.83     100.00
-all files     100.00     99.25      97.92
+rules.js      100.00     98.41     100.00
+all files     100.00     99.31      98.15
 
 $ npm run test:browser
 ✔ with the keyboard alone: paste, read, save, and it is still there tomorrow
