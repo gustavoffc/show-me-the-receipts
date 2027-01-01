@@ -2,7 +2,7 @@
 
 ## On the published page
 
-Measured on January 1, 2027, at https://gustavoffc.github.io/papelito-canta/. Lighthouse ran on PageSpeed Insights in mobile mode, and [this is its report](https://pagespeed.web.dev/analysis/https-gustavoffc-github-io-papelito-canta/3i6ndu5sfuuktxyy8muncm?form_factor=mobile&hl=en).
+Measured on January 1, 2027, at https://gustavoffc.github.io/show-me-the-receipts/. Lighthouse ran on PageSpeed Insights in mobile mode, and [this is its report](https://pagespeed.web.dev/analysis/https-gustavoffc-github-io-show-me-the-receipts/zuwy2y6hbnqx9zvp2b5zs8?form_factor=mobile&hl=en).
 
 | | Result |
 |---|---|
@@ -20,7 +20,7 @@ Measured on January 1, 2027, at https://gustavoffc.github.io/papelito-canta/. Li
 |---|---|
 | ![Lighthouse: 100 in performance, accessibility, best practices and SEO](docs/img/lighthouse.jpg) | ![WAVE: no errors, no contrast errors and one alert](docs/img/wave.jpg) |
 
-You can [repeat the one of WAVE](https://wave.webaim.org/report#/https://gustavoffc.github.io/papelito-canta/).
+You can [repeat the one of WAVE](https://wave.webaim.org/report#/https://gustavoffc.github.io/show-me-the-receipts/).
 
 ## On my computer
 
@@ -28,10 +28,10 @@ Imitating a slow phone: 4G with 150 ms of delay, a processor four times slower, 
 
 | | Result | What is asked |
 |---|---|---|
-| First content on the screen | 0.7 s | less than 1.8 s |
-| Biggest content on the screen | 0.7 s | less than 2.5 s |
+| First content on the screen | 0.8 s | less than 1.8 s |
+| Biggest content on the screen | 0.8 s | less than 2.5 s |
 | How much the page moves while it loads | 0.03 at most, and 0.05 in a narrow window when the button to download the AI appears | less than 0.1 |
-| Weight of everything | 68 KB | |
+| Weight of everything | 69 KB | |
 | Lowest contrast of a text | 5.86 | 4.5 |
 | Smallest thing to press | more than 24 pixels | 24 pixels |
 | Sideways scroll at 320, 360, 412, 768 and 1280 pixels | none | none |
