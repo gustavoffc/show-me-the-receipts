@@ -62,7 +62,7 @@ test("whereItSays: a value typed by hand is looked for on the paper", () => {
 
 test("a very long paste does not freeze the page", () => {
   const start = performance.now();
-  for (const piece of ["a", "1", "1.", "$ 1 ", "a: ", "12/", "soy "]) {
+  for (const piece of ["a", "1", "1.", "$ 1 ", "a: ", "12/", "soy ", "#", "# ", " "]) {
     const lines = splitLines(piece.repeat(50_000));
     copyFrom(lines, { supplier: 1, taxId: 1, number: 1, date: 1, total: 1 });
   }

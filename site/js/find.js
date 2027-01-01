@@ -1,5 +1,6 @@
 // Reads money, dates, tax IDs and receipt numbers inside one line of text.
 // The AI only says which line to look at. What that line says is always read here, by code.
+// The little marks like (?<!\d) in the patterns are also for speed: without them, a very long line of digits or of # froze the page.
 
 const MONTHS = [
   "enero|ene|january|jan", "febrero|feb|february", "marzo|mar|march", "abril|abr|april|apr", "mayo|may", "junio|jun|june",
@@ -18,17 +19,17 @@ const TIME = /(?<!\d)\d{1,2}:\d{2}(?::\d{2})?(?!\d)/;
 
 const OFFICIAL_NUMBER = /(?<!\d)(\d{4,5})\s*-\s*(\d{8})(?!\d)/;
 const SPLIT_NUMBER = /punto de venta:?\s*(\d{4,5}).{0,30}?n(?:ro|[uú]mero|[°º])\.?:?\s*(\d{1,8})/i;
-const SIMPLE_NUMBER = /(?:\bn[°º]|\bnro\b|\bn[uú]mero\b|\bno\.|#|\bfactura\b|\bticket\b|\brecibo\b|\bremito\b|\binvoice\b|\breceipt\b)[\s.:°º#]*(?:n[°º]|nro|no\b|number)?[\s.:#]*((?:[a-z]{1,4}-)?\d[\d-]{1,14})(?![\d.,]*\d)/i;
+const SIMPLE_NUMBER = /(?:\bn[°º]|\bnro\b|\bn[uú]mero\b|\bno\.|(?<!#\s?)#|\bfactura\b|\bticket\b|\brecibo\b|\bremito\b|\binvoice\b|\breceipt\b)[\s.:°º#]*(?:(?:n[°º]|nro|no\b|number)[\s.:#]*)?((?:[a-z]{1,4}-)?\d[\d-]{1,14})(?![\d.,]*\d)/i;
 
 // Everything that has digits and is not money. It is taken out before looking for amounts.
 const NOT_MONEY = [
   TAX_ID, YEAR_FIRST, DAY_FIRST, OFFICIAL_NUMBER, TIME,
   /\b(?:tel|cel|whatsapp|wsp|phone)[a-zé]*\.?:?\s*[\d\s()+-]{6,}/i,
-  /\d+(?:[.,]\d+)?\s*%/,
+  /(?<!\d)\d+(?:[.,]\d+)?\s*%/,
   /\d{9,}/,
 ].map(pattern => new RegExp(pattern.source, pattern.flags + "g"));
 
-const AMOUNT = /(?<![\d.,])(u\$s|us\$|u\$d|usd|ars|\$)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?![\d])(?:[.,]-)?(?:\s*(millones|mill[oó]n|million|mil|thousand|lucas?|palos?|k)\b(?:\s+(\d{3})\b)?)?(\s*(?:d[oó]lares|usd)\b)?/gi;
+const AMOUNT = /(?<![\d.,])(?:(u\$s|us\$|u\$d|usd|ars|\$)\s*)?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?![\d])(?:[.,]-)?(?:\s*(millones|mill[oó]n|million|mil|thousand|lucas?|palos?|k)\b(?:\s+(\d{3})\b)?)?(\s*(?:d[oó]lares|usd)\b)?/gi;
 const TIMES = { mil: 1e3, thousand: 1e3, luca: 1e3, lucas: 1e3, k: 1e3, palo: 1e6, palos: 1e6, millon: 1e6, "millón": 1e6, million: 1e6, millones: 1e6 };
 
 /** "45.000,00" and "45,000.00" are the same amount. The last separator is for cents only when one or two digits follow it. */

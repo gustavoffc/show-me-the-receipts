@@ -176,7 +176,7 @@ app.js                 96.4
 book.js                95.6
 check.js               82.2
 examples.js             100
-find.js                86.7
+find.js                86.8
 format.js               100
 read.js                92.3
 receipt.js             93.7
