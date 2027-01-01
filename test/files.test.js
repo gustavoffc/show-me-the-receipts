@@ -20,5 +20,7 @@ test("files: each button of the examples has its receipt", () => {
 test("files: the page is not allowed to send anything out", () => {
   const rules = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
   assert.match(rules, /default-src 'none'/);
-  assert.doesNotMatch(rules, /connect-src|https?:|\*|unsafe/);
+  // Its own address is there so that WAVE, which opens a copy of the page somewhere else, can show it with its styles
+  assert.match(rules, /style-src 'self' https:\/\/gustavoffc\.github\.io\/papelito-canta\//);
+  assert.doesNotMatch(rules.replaceAll("https://gustavoffc.github.io/papelito-canta/", ""), /connect-src|https?:|\*|unsafe/);
 });
