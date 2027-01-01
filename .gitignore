@@ -1,0 +1,11 @@
+# Editors and system
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local AI assistant settings (CLAUDE.md is shared, these are not)
+.claude/
+
+node_modules/

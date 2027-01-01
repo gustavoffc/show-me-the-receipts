@@ -1,0 +1,18 @@
+{
+  "name": "papelito-canta",
+  "version": "1.0.0",
+  "description": "Reads receipts with the AI of your browser, and only believes what is on the paper.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/serve.js",
+    "dev": "node tools/serve.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=site/js/** --test-coverage-lines=80 test/*.test.js",
+    "test:browser": "node --test test/browser/page.test.js",
+    "eval": "node eval/run.js"
+  }
+}
