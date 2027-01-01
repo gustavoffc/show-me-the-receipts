@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page can only load its own files, and cannot send anything anywhere: a receipt pasted here stays here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Papelito canta: receipts without made-up numbers</title>
+<meta name="description" content="Paste a receipt and get an expense ready to save. The AI of your browser points at the lines, and every value is copied from the paper, so it cannot make up a number.">
+<meta property="og:title" content="Papelito canta">
+<meta property="og:description" content="Reads a receipt and cannot make up a number: the AI only points at the lines.">
+<meta property="og:image" content="https://gustavoffc.github.io/papelito-canta/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/saira-extra-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dotgothic16.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<svg class="symbols" aria-hidden="true">
+  <symbol id="hand" viewBox="0 0 20 11" shape-rendering="crispEdges">
+    <path class="skin" d="M9 1h3v1h-3zM9 2h6v1h-6zM1 3h15v1h-15zM17 3h2v1h-2zM9 4h7v1h-7zM17 4h2v1h-2zM8 5h1v1h-1zM10 5h6v1h-6zM17 5h2v1h-2zM11 6h5v1h-5zM17 6h2v1h-2zM8 7h1v1h-1zM10 7h6v1h-6zM17 7h2v1h-2zM11 8h5v1h-5zM17 8h2v1h-2zM9 9h1v1h-1zM11 9h5v1h-5zM17 9h2v1h-2z"/>
+    <path class="edge" d="M9 0h4v1h-4zM8 1h1v1h-1zM12 1h3v1h-3zM0 2h9v1h-9zM15 2h5v1h-5zM0 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM1 4h8v1h-8zM16 4h1v1h-1zM19 4h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM7 6h4v1h-4zM16 6h1v1h-1zM19 6h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM8 8h3v1h-3zM16 8h1v1h-1zM19 8h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM9 10h11v1h-11z"/>
+  </symbol>
+</svg>
+
+<header class="head">
+  <div class="name">
+    <h1 lang="es">Papelito canta</h1>
+    <p>It reads a receipt and cannot make up a number: the AI only points at the lines, and every value is copied from the paper.</p>
+  </div>
+  <div class="letter" aria-hidden="true"><svg class="hand"><use href="#hand"/></svg></div>
+  <section class="reader" aria-labelledby="reader-title">
+    <h2 id="reader-title">Who points</h2>
+    <p id="reader-says" role="status">Simple rules do the pointing. They are good with invoices and bad with messages, so check each value. The AI is not in this browser: it needs Chrome on a powerful computer with 22&nbsp;GB free.</p>
+    <button type="button" id="download" hidden>Download the AI</button>
+    <div class="download" id="download-bar" hidden><progress id="progress" max="1" value="0" aria-label="Download of the AI"></progress><span id="percent" aria-hidden="true"></span></div>
+  </section>
+</header>
+
+<main>
+  <section class="sheet original" aria-labelledby="original-title">
+    <h2 id="original-title">The receipt</h2>
+    <form id="paste" novalidate>
+      <label for="text">Paste it as you got it: an invoice, a ticket, a bill or a message.</label>
+      <textarea id="text" rows="12" spellcheck="false" autocomplete="off" lang="es" aria-describedby="paste-help"></textarea>
+      <p class="help" id="paste-help">From a PDF, select everything and copy. From a photo, most phones can copy the text.</p>
+      <div class="actions">
+        <button class="main">Read it</button>
+      </div>
+      <p class="examples" id="examples">Or try one of these:
+        <button type="button">An invoice</button>
+        <button type="button">A message</button>
+        <button type="button">One with problems</button>
+      </p>
+    </form>
+    <div id="paper" hidden>
+      <div class="listing">
+        <ol id="lines" lang="es"></ol>
+        <div class="finger" aria-hidden="true"><svg class="hand"><use href="#hand"/></svg></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="change">Change the text</button>
+        <button type="button" id="stop" hidden>Do not wait for the AI</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet copy" aria-labelledby="copy-title">
+    <h2 id="copy-title" tabindex="-1">The copy</h2>
+    <p id="copy-says" role="status">Each value will land here with the line it came from. You can also write them by hand.</p>
+    <form id="expense" novalidate>
+      <div class="field">
+        <label for="supplier">Supplier</label>
+        <input id="supplier" autocomplete="off" aria-describedby="supplier-why">
+        <span class="from"><svg class="hand" aria-hidden="true"><use href="#hand"/></svg><select id="supplier-line" aria-label="Line of the supplier"></select></span>
+        <ul class="why" id="supplier-why"></ul>
+      </div>
+      <div class="field">
+        <label for="taxId">Tax ID</label>
+        <input id="taxId" autocomplete="off" inputmode="numeric" aria-describedby="taxId-why">
+        <span class="from"><svg class="hand" aria-hidden="true"><use href="#hand"/></svg><select id="taxId-line" aria-label="Line of the tax ID"></select></span>
+        <ul class="why" id="taxId-why"></ul>
+      </div>
+      <div class="field">
+        <label for="number">Number</label>
+        <input id="number" autocomplete="off" aria-describedby="number-why">
+        <span class="from"><svg class="hand" aria-hidden="true"><use href="#hand"/></svg><select id="number-line" aria-label="Line of the number"></select></span>
+        <ul class="why" id="number-why"></ul>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" aria-describedby="date-why">
+        <span class="from"><svg class="hand" aria-hidden="true"><use href="#hand"/></svg><select id="date-line" aria-label="Line of the date"></select></span>
+        <ul class="why" id="date-why"></ul>
+      </div>
+      <div class="field big">
+        <label for="total">Total in pesos</label>
+        <input id="total" autocomplete="off" inputmode="decimal" aria-describedby="total-why">
+        <span class="from"><svg class="hand" aria-hidden="true"><use href="#hand"/></svg><select id="total-line" aria-label="Line of the total"></select></span>
+        <ul class="why" id="total-why"></ul>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category"></select>
+        <p class="from" id="category-from"></p>
+      </div>
+      <div class="verdict">
+        <p id="verdict"></p>
+        <button class="main">Save expense</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sheet book" aria-labelledby="book-title">
+    <h2 id="book-title" tabindex="-1">Saved expenses</h2>
+    <div class="news">
+      <p id="book-says" role="status"></p>
+      <button type="button" id="undo" hidden>Undo</button>
+    </div>
+    <p id="book-empty">Nothing yet. What you save stays in this browser.</p>
+    <div id="book-full" hidden>
+      <ul id="saved"></ul>
+      <div class="sums">
+        <dl id="totals"></dl>
+        <a class="button" id="csv" download="papelito-canta.csv">Download for Excel (CSV)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>In Argentina, “<span lang="es">papelito canta</span>” is what you say when the proof is on paper. Nothing you paste here leaves this computer: the page is not allowed to send it anywhere.</p>
+  <p>Made by Gustavo Fernández Calvi for the Front-end AI Engineering track of FlyRank. <a href="https://github.com/gustavoffc/papelito-canta">How it works, and the code</a></p>
+</footer>
+
+<noscript><p class="noscript">Papelito canta needs JavaScript to read a receipt.</p></noscript>
+</body>
+</html>

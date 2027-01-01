@@ -1,0 +1,186 @@
+/* A continuous form with carbon copies: the white original, the yellow copy and the pink one that stays in the book.
+   Blue is what the carbon copied from the paper. Black is what a person wrote. Red is the pen that asks for a correction. */
+
+@font-face { font-family: "Saira Extra Condensed"; font-weight: 600; font-display: swap; src: url(../fonts/saira-extra-condensed-600.woff2) format("woff2"); }
+@font-face { font-family: "Saira Extra Condensed"; font-weight: 800; font-display: swap; src: url(../fonts/saira-extra-condensed-800.woff2) format("woff2"); }
+/* What is seen until that one arrives: a common font made as narrow, so the page does not jump when it changes */
+@font-face { font-family: "Meanwhile"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 68%; }
+@font-face { font-family: "Dots"; font-display: swap; src: url(../fonts/dotgothic16.woff2) format("woff2"); }
+/* The dot and the comma of that one are as wide as a digit: 54. 450, 00. These two come from the other font */
+@font-face { font-family: "Dots"; font-display: swap; src: url(../fonts/saira-extra-condensed-600.woff2) format("woff2"); unicode-range: U+2C, U+2E; }
+
+:root {
+  --carbon: #1d2268;
+  --white: #fcfcff;
+  --yellow: #ffec99;
+  --pink: #ffcddb;
+  --band: #eceefb;
+  --print: #25243b;
+  --soft: #4d4c6b;
+  --ink: #2a2fb0;
+  --pen: #0c0c12;
+  --red: #b0102e;
+  --sans: "Saira Extra Condensed", "Meanwhile", sans-serif;
+  --dots: "Dots", "Courier New", monospace;
+  --row: 30px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--carbon); color: var(--print); font: 600 20px/1.25 var(--sans); -webkit-text-size-adjust: 100%; }
+body { max-width: 1240px; margin: 0 auto; padding: 20px 12px 32px; background: inherit; }  /* the color of html again, so a contrast checker finds it */
+h1, h2 { font-weight: 800; line-height: 1; text-wrap: balance; }
+h2 { font-size: 32px; }
+p { max-width: 62ch; text-wrap: pretty; }
+ol, ul { list-style: none; padding: 0; }
+.symbols { position: absolute; width: 0; height: 0; }
+
+.hand { width: 20px; height: 11px; flex: none; }
+.skin { fill: #fff; }
+.edge { fill: currentColor; }
+
+:focus-visible { outline: 3px solid var(--carbon); outline-offset: 3px; }
+:is(.head, footer) :focus-visible { outline-color: var(--yellow); }
+
+button, .button {
+  display: inline-block; min-height: 44px; padding: 9px 16px; border: 2px solid currentColor; border-radius: 4px;
+  background: none; color: var(--ink); font: 600 20px/1.1 var(--sans); text-decoration: none; cursor: pointer;
+}
+button:active, .button:active { transform: translateY(2px); }
+.main { min-height: 56px; padding: 10px 30px; border-color: var(--carbon); background: var(--carbon); color: #fff; font-weight: 800; font-size: 27px; }
+
+/* The top of an Argentine invoice: who it is, the box with the letter, and the data. Here the letter is the hand. */
+.head { display: grid; border: 2px solid #fff; color: #fff; }
+.name { padding: 18px 18px 22px; }
+h1 { font-size: clamp(64px, 19vw, 132px); line-height: .82; letter-spacing: -.01em; }
+.name p { margin-top: .22em; padding-top: 18px; font-size: 22px; }
+.letter { position: relative; display: grid; place-items: center; }
+.letter::before { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: #fff; }
+.letter .hand { position: relative; box-sizing: content-box; width: 80px; height: 44px; padding: 16px 14px; background: #fff; color: var(--carbon); }
+.letter .skin { fill: var(--yellow); }
+.reader { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 18px 18px 22px; }
+.reader h2 { font-size: 26px; }
+.reader button { color: #fff; }
+.download { display: flex; align-items: center; gap: 12px; width: 100%; }
+progress { flex: 1; height: 14px; accent-color: var(--yellow); }
+
+main { display: grid; gap: 14px; margin-top: 14px; }
+
+/* Paper for a dot matrix printer: a strip of holes on each side, and you can see the carbon through them */
+.sheet {
+  --strip: 22px;
+  position: relative; padding: 22px calc(var(--strip) + 12px) 26px;
+  background:
+    radial-gradient(circle, var(--carbon) 5px, #0000 5.5px) 0 0 / var(--strip) var(--row) repeat-y,
+    radial-gradient(circle, var(--carbon) 5px, #0000 5.5px) 100% 0 / var(--strip) var(--row) repeat-y,
+    var(--paper);
+}
+.sheet::before { content: ""; position: absolute; inset: 0 var(--strip); border: dashed #0003; border-width: 0 1px; pointer-events: none; }
+.sheet > * { position: relative; }
+.original { --paper: var(--white); }
+.copy { --paper: var(--yellow); }
+.book { --paper: var(--pink); }
+.help { color: var(--soft); font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+#paste { display: grid; gap: 10px; margin-top: 8px; }
+textarea {
+  width: 100%; min-height: calc(var(--row) * 11 + 4px); padding: 0 8px; border: 2px solid var(--print); border-radius: 0; resize: vertical;
+  background: repeating-linear-gradient(var(--band) 0 var(--row), #0000 var(--row) calc(var(--row) * 2)) local, var(--white);
+  color: var(--print); font: 16px/var(--row) var(--dots); -webkit-text-stroke: .3px;
+}
+.examples { max-width: none; }
+.examples button { margin: 4px 4px 4px 0; }
+
+.listing { position: relative; margin-top: 12px; overflow: hidden; border: solid var(--print); border-width: 2px 0; }
+#lines { counter-reset: line; font: 16px/22px var(--dots); -webkit-text-stroke: .3px; }
+#lines li { counter-increment: line; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; min-height: var(--row); padding: 4px 6px 4px 38px; position: relative; overflow-wrap: anywhere; }
+#lines li:nth-child(odd) { background: var(--band); }
+#lines li::before { content: counter(line); position: absolute; left: 0; width: 28px; color: var(--soft); text-align: right; }
+#lines li:has(.mark) { background: #d3d7fb; }
+#lines li > span:first-child { flex: 1 1 auto; }
+.mark { display: flex; align-items: center; gap: 7px; color: var(--ink); font: 600 19px/22px var(--sans); -webkit-text-stroke: 0; }
+.mark b { font-weight: 800; }
+.mark b + b::before { content: "and "; font-weight: 600; }
+
+/* While the AI reads, the hand goes down the paper line by line */
+.finger { display: none; position: absolute; inset: 0 6px 0 auto; color: var(--ink); }
+.finger .hand { width: 40px; height: 22px; margin-top: 4px; }
+.reading .finger { display: block; animation: down calc(var(--count) * .18s) steps(var(--count)) infinite; }
+@keyframes down { to { transform: translateY(100%); } }
+
+#copy-says { margin-top: 6px; min-height: 50px; }
+#expense[inert] { opacity: .55; }
+.field { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; column-gap: 12px; padding: 7px 0; }
+.field label { font-size: 21px; line-height: 1; }
+.field > :not(label) { grid-column: 2; }
+.field > input, #category {
+  width: 100%; height: 40px; padding: 0 8px; border: 0; border-bottom: 2px dotted var(--ink); border-radius: 0;
+  background: #fff6; color: var(--ink); font: 16px/1 var(--dots); -webkit-text-stroke: .3px;
+}
+.field > .by-hand { color: var(--pen); border-bottom-style: solid; border-color: var(--pen); }
+.field > [aria-invalid=true] { border-bottom: 3px solid var(--red); }
+.big > input { height: 56px; font-size: 32px; }
+.from { display: flex; align-items: center; gap: 7px; min-height: 28px; color: var(--ink); font-size: 18px; }
+.from select { flex: 1; min-width: 0; height: 28px; border: 0; background: none; color: inherit; font: inherit; text-overflow: ellipsis; cursor: pointer; }
+.from select:disabled { opacity: 1; visibility: hidden; }
+.field:not([data-from=paper]) .from .hand { display: none; }
+.why li { padding: 2px 0 2px 12px; border-left: 4px solid var(--ink); font-size: 19px; line-height: 1.15; }
+.why .stops { border-color: var(--red); color: var(--red); }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 12px; }
+#verdict { font-weight: 800; font-size: 26px; line-height: 1; }
+#verdict.stops { color: var(--red); }
+
+/* The one moment of the page: the hands come from the copy to the paper, and each value lands */
+.fresh .mark { animation: point .32s calc(var(--turn) * .12s) backwards cubic-bezier(.2, .9, .3, 1); }
+.fresh .field > input { animation: land .32s .3s backwards; }
+@keyframes point { from { opacity: 0; transform: translateX(44px); } }
+@keyframes land { from { opacity: 0; transform: translateY(-5px); } }
+
+/* These messages repeat the name of the supplier, and it can be a very long word */
+[role="status"], .why { overflow-wrap: anywhere; }
+
+.news { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#saved { margin-top: 10px; border-top: 2px solid var(--print); }
+#saved li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid #0004; }
+#saved b { font-size: 23px; line-height: 1.05; overflow-wrap: anywhere; }
+.sum, dd { font: 16px/1.2 var(--dots); -webkit-text-stroke: .3px; text-align: right; white-space: nowrap; }
+.when { color: var(--soft); }
+#saved button { justify-self: end; color: var(--print); }
+.sums { display: grid; gap: 16px; justify-items: start; margin-top: 16px; }
+dl { width: 100%; max-width: 420px; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+dd { margin: 0; }
+dl div:last-child { margin-top: 5px; padding-top: 8px; border-top: 2px solid var(--print); font-weight: 800; }
+
+footer { display: grid; gap: 10px; margin-top: 26px; padding: 0 6px; color: #fff; }
+footer a { color: var(--yellow); }
+.noscript { margin-top: 20px; padding: 12px; background: var(--yellow); }
+
+@media (min-width: 900px) {
+  body { padding: 28px 24px 44px; }
+  .head { grid-template-columns: 7fr 5fr; position: relative; }
+  .name { padding: 24px 86px 34px 24px; }
+  .letter { position: absolute; top: -2px; left: calc(100% * 7 / 12); translate: -50%; }
+  .letter::before { display: none; }
+  .letter .hand { width: 100px; height: 55px; }
+  .reader { padding: 24px 24px 28px 86px; border-left: 2px solid #fff; }
+  main { grid-template-columns: 7fr 5fr; gap: 20px 0; margin-top: 20px; }
+  /* The copy is the sheet under the original */
+  .original { z-index: 1; box-shadow: 6px 0 0 #0d103c66; }
+  .copy { margin-top: 12px; }
+  /* The paper stays in sight while the values are checked */
+  .original > #paper { position: sticky; top: 24px; }
+  .book { grid-column: 1 / -1; }
+  .sheet { --strip: 30px; padding: 26px calc(var(--strip) + 22px) 30px; }
+  #book-full { display: grid; grid-template-columns: 7fr 4fr; gap: 48px; align-items: start; }
+  #saved li { grid-template-columns: minmax(0, 1fr) 220px 125px auto; gap: 18px; }
+  #saved .when { order: 1; }
+  #saved .sum { order: 2; }
+  #saved button { order: 3; }
+  footer { grid-template-columns: 7fr 5fr; gap: 40px; padding: 0 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
