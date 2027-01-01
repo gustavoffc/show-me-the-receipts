@@ -135,7 +135,7 @@ I also broke the code on purpose in 19 ways, one at a time. One of them went unn
 
 ```
 $ npm test
-60 pass, 0 fail
+61 pass, 0 fail
 
 file           lines  branches  functions
 ai.js         100.00    100.00     100.00

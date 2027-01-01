@@ -17,7 +17,7 @@ export function pointAt(list, expense, fresh) {
     if (!line) continue;
     let mark = line.querySelector(".mark");
     if (!mark) {
-      mark = el("span", { className: "mark", lang: "en" }, hand());
+      mark = el("span", { className: "mark" }, hand());
       mark.style.setProperty("--turn", turn++);
       line.append(mark);
     }

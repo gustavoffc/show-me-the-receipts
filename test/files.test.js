@@ -15,6 +15,10 @@ test("files: everything the page asks for exists", () => {
   assert.ok(existsSync(`site/${/og:image" content="https:\/\/gustavoffc\.github\.io\/papelito-canta\/([^"]+)/.exec(html)[1]}`), "the picture for when somebody shares the link");
 });
 
+test("files: no part of the page has an empty language, because WAVE counts it as an error", () => {
+  assert.doesNotMatch(html, /\slang=""/);
+});
+
 test("files: each button of the examples has its receipt", () => {
   const buttons = [.../id="examples">([^]+?)<\/p>/.exec(html)[1].matchAll(/<button type="button">(.+?)</g)].map(found => found[1]);
   assert.deepEqual(buttons, Object.keys(examples()));
