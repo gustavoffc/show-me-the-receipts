@@ -14,7 +14,7 @@ const DAY_FIRST = /(?<!\d)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?!\d)/;
 const DAY_MONTH = new RegExp(`(?<!\\d)(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:de\\s+)?(${MONTH})\\b\\.?(?:,?\\s+(?:del?\\s+)?(\\d{4}))?`, "i");
 const MONTH_DAY = new RegExp(`\\b(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})`, "i");
 // "December 9", without the year. Only English names: in Spanish, "set 3" can be a set of three, and "mar 3" a Tuesday
-const ENGLISH_DAY = /\b(january|jan|february|feb|march|april|apr|may|june|jun|july|jul|august|aug|september|sept|october|oct|november|nov|december|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i;
+const ENGLISH_DAY = /\b(january|jan|february|feb|march|april|apr|may|june|jun|july|jul|august|aug|september|sept|october|oct|november|nov|december|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![.,]\d)/i;
 const TIME = /(?<!\d)\d{1,2}:\d{2}(?::\d{2})?(?!\d)/;
 
 const OFFICIAL_NUMBER = /(?<!\d)(\d{4,5})\s*-\s*(\d{8})(?!\d)/;
@@ -23,7 +23,7 @@ const SIMPLE_NUMBER = /(?:\bn[°º]|\bnro\b|\bn[uú]mero\b|\bno\.|(?<!#\s?)#|\bf
 
 // Everything that has digits and is not money. It is taken out before looking for amounts.
 const NOT_MONEY = [
-  TAX_ID, YEAR_FIRST, DAY_FIRST, OFFICIAL_NUMBER, TIME,
+  TAX_ID, YEAR_FIRST, DAY_FIRST, MONTH_DAY, DAY_MONTH, ENGLISH_DAY, OFFICIAL_NUMBER, TIME,
   /\b(?:tel|cel|whatsapp|wsp|phone)[a-zé]*\.?:?\s*[\d\s()+-]{6,}/i,
   /(?<!\d)\d+(?:[.,]\d+)?\s*%/,
   /\d{9,}/,

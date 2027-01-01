@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pointWithRules } from "../site/js/rules.js";
+import { pointWithRules, possibleLines } from "../site/js/rules.js";
 
 const point = text => pointWithRules(text.split("\n"));
 
@@ -36,6 +36,20 @@ test("rules: a message in English", () => {
 
 test("rules: a ticket that says thanks is not signed by anybody", () => {
   assert.equal(point("Corner Hardware Store\nTotal $ 3.600\nThanks for your purchase\nTHANKS, COME AGAIN").supplier, 1);
+});
+
+const possible = text => possibleLines(text.split("\n"));
+
+test("possible: for each thing, only the lines that can have it", () => {
+  const message = possible("Hi! The repair was 180 thousand\nbut I can do 150 thousand\nI came by on December 9\nThanks, Nick from Motors and Belts");
+  assert.deepEqual(message, { supplier: [4], taxId: [], number: [], date: [3], total: [1, 2] });
+  assert.deepEqual(possible("EL CARPINCHO\nTOTAL\n$ 45.000,00").total, [3]);
+});
+
+test("possible: a title, a greeting, the customer or something with a price is not the supplier", () => {
+  assert.deepEqual(possible("INVOICE B\nCAPYBARA CLEANING\nCustomer: El Salto Gym\nBleach $ 3,000.00").supplier, [2]);
+  assert.deepEqual(possible("Cliente: GIMNASIO EL SALTO\nVendedor: PINTURERIA TRES BOCAS\nRodillos $ 3.000").supplier, [2]);
+  assert.deepEqual(possible("Hola, soy Tati la de las redes.\nYa está la campaña.\nBesos!").supplier, [1]);
 });
 
 test("rules: what is not on the paper is 0", () => {

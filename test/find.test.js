@@ -120,3 +120,9 @@ test("supplierName: how people sign a message", () => {
   assert.equal(supplierName("Cheers, Martha"), "Martha");
   assert.equal(supplierName("Herrería Los Hermanos S.A."), "Herrería Los Hermanos S.A.");
 });
+
+test("money: the day and the year of a date written with words are not money", () => {
+  for (const line of ["I came by on December 30, in the morning", "pasé el 9 de diciembre a la mañana", "Resistencia, 9 de diciembre de 2026", "December 9, 2026"]) assert.deepEqual(money(line), [], line);
+  assert.equal(bestMoney("Rent of December 12.500,00").value, 12500);
+  assert.equal(date("Rent of December 12.500,00"), null);
+});
