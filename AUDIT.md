@@ -1,8 +1,30 @@
 # Accessibility and speed
 
-## What I measured
+## On the published page
 
-On my computer, imitating a slow phone: 4G with 150 ms of delay, a processor four times slower, and the files compressed like GitHub Pages does.
+Measured on January 1, 2027, at https://gustavoffc.github.io/papelito-canta/. Lighthouse ran on PageSpeed Insights in mobile mode, and [this is its report](https://pagespeed.web.dev/analysis/https-gustavoffc-github-io-papelito-canta/3i6ndu5sfuuktxyy8muncm?form_factor=mobile&hl=en).
+
+| | Result |
+|---|---|
+| Lighthouse, performance | 100 |
+| Lighthouse, accessibility | 100 |
+| Lighthouse, best practices | 100 |
+| Lighthouse, SEO | 100 |
+| First and biggest content on the screen | 0.9 s |
+| How much the page moves while it loads | 0 |
+| WAVE, errors | 0 |
+| WAVE, contrast errors | 0 |
+| WAVE, alerts | 1: there is a text for browsers without JavaScript, and it is there on purpose |
+
+| Lighthouse | WAVE |
+|---|---|
+| ![Lighthouse: 100 in performance, accessibility, best practices and SEO](docs/img/lighthouse.jpg) | ![WAVE: no errors, no contrast errors and one alert](docs/img/wave.jpg) |
+
+You can [repeat the one of WAVE](https://wave.webaim.org/report#/https://gustavoffc.github.io/papelito-canta/).
+
+## On my computer
+
+Imitating a slow phone: 4G with 150 ms of delay, a processor four times slower, and the files compressed like GitHub Pages does.
 
 | | Result | What is asked |
 |---|---|---|
@@ -17,11 +39,13 @@ On my computer, imitating a slow phone: 4G with 150 ms of delay, a processor fou
 
 I checked the contrast in three widths and in three moments: the empty page, a receipt with problems next to a list, and a value written by hand. Then I put a bad color on purpose, to know that the check could find it. It did.
 
-Lighthouse and WAVE need a public address, so they come after publishing.
-
 <img src="docs/img/phone.png" width="360" alt="The page on a phone of 360 pixels: the receipt with its hands, and the copy below">
 
 ## What I changed because of it
+
+**WAVE was looking at a page without colors.** The first time it gave no errors, but the picture next to the result was a white page with no styles. WAVE opens a copy of the page at its own address, and the rule that stops my page from calling other places also stopped its styles there. So "no contrast errors" did not mean anything. I allowed the styles from my own address, measured again, and now the result is about the real page.
+
+**A line of `#` could freeze the page.** Some receipts use one to separate their parts. With a few thousand of them, or a very long number, one of my patterns started again from every character. I found it by accident: a test that measures time failed on GitHub while I was trying to go back to an older version. It was easier to believe that GitHub was slow. The test now has those cases too, and takes 20 times less.
 
 **The page jumped when its letters arrived.** On a phone it moved 0.150, and more than 0.1 is a problem. I blamed the wrong thing twice: first having the typefaces in separate files, and then the buttons of the examples, that the code added late. What gave me the answer was measuring what moved, when and how much. Until a typeface arrives the browser uses a common one, much wider, so the title took two lines and then one. Now the common one is made as narrow (`size-adjust` in `style.css`). With ten sizes of screen and the typefaces late on purpose, it moves 0.021 at most.
 

@@ -25,8 +25,8 @@ Before publishing:
 
 After publishing:
 
-- [ ] The browser tests pass on the published page.
-- [ ] Lighthouse and WAVE on the published page, with the results in [AUDIT.md](AUDIT.md).
+- [x] The browser tests pass on the published page.
+- [x] Lighthouse and WAVE on the published page, with the results in [AUDIT.md](AUDIT.md).
 - [ ] I did the whole trip myself, with the keyboard and on my phone.
 - [ ] I went back to an older version and forward again, to know that it works before I need it.
 
