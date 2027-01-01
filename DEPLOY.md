@@ -28,7 +28,7 @@ After publishing:
 - [x] The browser tests pass on the published page.
 - [x] Lighthouse and WAVE on the published page, with the results in [AUDIT.md](AUDIT.md).
 - [ ] I did the whole trip myself, with the keyboard and on my phone.
-- [ ] I went back to an older version and forward again, to know that it works before I need it.
+- [x] The page went back to an older version and forward again, to know that it works before it is needed.
 
 Signed off by:
 
@@ -50,6 +50,8 @@ The rest of the cases are in the table of the [README](README.md#what-happens-wh
 ## How to go back
 
 The quick way, without touching the code: in the Actions tab, open the last run that worked and press "Re-run all jobs". It tests and publishes that version again. GitHub allows it for 30 days; after that, only the second way.
+
+It was tried on the first day, and the first try failed: that version had an error that made one of its own tests too slow ([the story](AUDIT.md#what-i-changed-because-of-it)), and what does not pass its tests is not published. So the two first versions cannot come back this way, and the ones after them can. If it happens again, the second way undoes only the commit that broke the page, and keeps the corrections that came before.
 
 Then, to leave the code as it was:
 
